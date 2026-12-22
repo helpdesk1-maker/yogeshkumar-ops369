@@ -122,11 +122,20 @@
     /* Gallery */
     .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .shot {
-      border-radius: 16px; overflow: hidden; border: 1px dashed rgba(148, 163, 184, 0.35);
-      background: rgba(2, 6, 23, 0.65); padding: 18px;
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.72); padding: 0; cursor: pointer; text-align: left;
     }
-    .shot b { display: block; color: #fff; margin-bottom: 6px; }
-    .shot p { margin: 0; font-size: 13px; color: var(--muted); }
+    .shot img {
+      display: block; width: 100%; height: 195px; object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+    .shot-body { padding: 14px 16px; }
+    .shot-body b { display: block; color: #fff; font-size: 15px; margin-bottom: 4px; }
+    .shot-body p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .lightbox-img {
+      display: block; width: 100%; max-height: 70vh; object-fit: contain;
+      border-radius: 12px; margin-top: 12px; background: #020617;
+    }
 
     /* Timeline, Skills, Education */
     .timeline { display: grid; gap: 14px; }
@@ -151,7 +160,7 @@
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: min(760px, 100%); max-height: 88vh; overflow: auto;
+      width: min(820px, 100%); max-height: 88vh; overflow: auto;
       background: #0f172a; border: 1px solid var(--border); border-radius: 20px; padding: 24px;
     }
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -296,20 +305,31 @@
     </section>
 
     <section id="gallery">
-      <div class="sec-head"><h2 class="sec-title">Visual Proof Slots (Sanitized)</h2></div>
+      <div class="sec-head"><h2 class="sec-title">Visual Proof (Sanitized)</h2></div>
       <div class="gal-grid">
-        <div class="shot">
-          <b>01. Sidebar / Call Tracker UI</b>
-          <p>Add masked screenshot at <code>assets/call-tracker.png</code> (hide phone numbers, IDs &amp; emails).</p>
-        </div>
-        <div class="shot">
-          <b>02. DWR Role Console</b>
-          <p>Add masked screenshot at <code>assets/dwr-console.png</code> showing Employee/Manager/Admin states.</p>
-        </div>
-        <div class="shot">
-          <b>03. Power BI / Looker KPI View</b>
-          <p>Add masked screenshot at <code>assets/kpi-dashboard.png</code> showing TAT &amp; target vs. actuals.</p>
-        </div>
+        <button class="shot" type="button" onclick="openShot('assets/DWR_Portfolio_Cover.jpg', 'Employee DWR & Management System', 'Role-based Google Sheets + Apps Script entry form with working-day validation and masked user context.')">
+          <img src="assets/DWR_Portfolio_Cover.jpg" alt="Employee DWR & Management System" loading="lazy" />
+          <div class="shot-body">
+            <b>01. DWR Management System</b>
+            <p>Apps Script workflow • Click to zoom</p>
+          </div>
+        </button>
+
+        <button class="shot" type="button" onclick="openShot('assets/AI_Calling_Portfolio_Cover.jpg', 'AI Calling Performance Dashboard', 'Test counts, success/failure rates, trend lines, and agent/issue breakdown.')">
+          <img src="assets/AI_Calling_Portfolio_Cover.jpg" alt="AI Calling Performance Dashboard" loading="lazy" />
+          <div class="shot-body">
+            <b>02. AI Calling Dashboard</b>
+            <p>KPI &amp; QA analytics • Click to zoom</p>
+          </div>
+        </button>
+
+        <button class="shot" type="button" onclick="openShot('assets/Excel_dashboard.png', 'Call Center MIS & KPI Dashboard', 'Department-wise call volume, handling rate, AHT, and top-agent summary view.')">
+          <img src="assets/Excel_dashboard.png" alt="Call Center MIS & KPI Dashboard" loading="lazy" />
+          <div class="shot-body">
+            <b>03. Call Center MIS Dashboard</b>
+            <p>Excel KPI reporting • Click to zoom</p>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -398,6 +418,7 @@
       </div>
       <p class="muted" id="mSummary"></p>
       <pre id="mCode"></pre>
+      <img id="mImg" class="lightbox-img" alt="" style="display:none;" />
     </div>
   </div>
 
@@ -480,12 +501,28 @@ DIVIDE(
       });
     }
 
+    function openShot(src, title, summary) {
+      document.getElementById("mTitle").textContent = title;
+      document.getElementById("mSummary").textContent = summary;
+      const code = document.getElementById("mCode");
+      const img = document.getElementById("mImg");
+      code.style.display = "none";
+      img.src = src;
+      img.alt = title;
+      img.style.display = "block";
+      document.getElementById("modalBg").classList.add("open");
+    }
+
     function openCase(id) {
       const c = CASES[id];
       if (!c) return;
       document.getElementById("mTitle").textContent = c.title;
       document.getElementById("mSummary").textContent = c.summary;
-      document.getElementById("mCode").textContent = c.code;
+      const code = document.getElementById("mCode");
+      const img = document.getElementById("mImg");
+      img.style.display = "none";
+      code.style.display = "block";
+      code.textContent = c.code;
       document.getElementById("modalBg").classList.add("open");
     }
 
