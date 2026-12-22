@@ -7,13 +7,14 @@
   <style>
     :root {
       --bg: #070b14;
-      --panel: rgba(17, 24, 39, 0.78);
+      --panel: rgba(17, 24, 39, 0.82);
       --border: rgba(148, 163, 184, 0.18);
       --text: #e5e7eb;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent2: #818cf8;
       --ok: #34d399;
+      --warn: #fbbf24;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -27,103 +28,148 @@
       color: var(--text);
       line-height: 1.65;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 20px 72px; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px 80px; }
 
-    /* Top Nav */
+    /* Nav */
     .nav {
-      position: sticky; top: 12px; z-index: 20;
+      position: sticky; top: 12px; z-index: 30;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 18px; border-radius: 16px;
-      background: rgba(11, 16, 30, 0.78); backdrop-filter: blur(14px);
+      background: rgba(11, 16, 30, 0.82); backdrop-filter: blur(14px);
       border: 1px solid var(--border);
     }
-    .brand { font-weight: 700; letter-spacing: 0.3px; color: #fff; }
+    .brand { font-weight: 700; letter-spacing: 0.4px; color: #fff; }
     .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
     .nav-links a { color: var(--muted); text-decoration: none; }
     .nav-links a:hover { color: #fff; }
 
     /* Hero */
     .hero {
-      margin-top: 22px; padding: 34px; border-radius: 24px;
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.92));
+      margin-top: 20px; padding: 34px; border-radius: 24px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.76), rgba(15, 23, 42, 0.94));
       border: 1px solid var(--border);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
+    .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
       color: var(--ok); background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3);
     }
+    .seg { display: inline-flex; background: rgba(2, 6, 23, 0.7); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .seg button {
+      background: transparent; color: var(--muted); border: 0; padding: 7px 12px;
+      border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .seg button.active { background: rgba(56, 189, 248, 0.18); color: #fff; }
+
     h1 { margin: 14px 0 8px; font-size: clamp(30px, 5vw, 46px); line-height: 1.12; color: #fff; }
     .role {
       font-size: 17px; font-weight: 600;
       background: linear-gradient(90deg, var(--accent), var(--accent2));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .lead { max-width: 760px; color: #cbd5e1; margin: 14px 0 20px; }
+    .lead { max-width: 780px; color: #cbd5e1; margin: 14px 0 18px; }
     .meta { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; color: var(--muted); }
     .meta a { color: var(--accent); text-decoration: none; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 18px; border-radius: 12px; font-weight: 600; font-size: 14px;
+      padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 14px;
       text-decoration: none; cursor: pointer; border: 1px solid var(--border);
     }
-    .btn-primary {
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      color: #061021; border: none;
-    }
-    .btn-ghost { background: rgba(255, 255, 255, 0.04); color: #fff; }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #061021; border: none; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: #fff; }
+    .toast { font-size: 13px; color: var(--ok); align-self: center; min-height: 20px; }
 
     /* KPIs */
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0 8px; }
-    .kpi {
-      padding: 18px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
-    }
+    .kpi { padding: 18px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border); }
     .kpi b { display: block; font-size: 24px; color: #fff; }
     .kpi span { font-size: 13px; color: var(--muted); }
 
     section { margin-top: 44px; }
-    .sec-title { font-size: 22px; color: #fff; margin: 0 0 16px; display: flex; align-items: center; gap: 10px; }
-    .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .sec-title { font-size: 22px; color: #fff; margin: 0; }
+    .card { padding: 22px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border); }
 
-    /* Skills */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .card {
-      padding: 22px; border-radius: 18px; background: var(--panel); border: 1px solid var(--border);
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .chip {
-      padding: 6px 11px; border-radius: 999px; font-size: 12.5px; color: #dbeafe;
-      background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.25);
-    }
+    /* Before / After */
+    .ba-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .ba-bad { border-color: rgba(251, 191, 36, 0.35); }
+    .ba-good { border-color: rgba(52, 211, 153, 0.35); }
+    .tag-bad { color: var(--warn); font-weight: 700; font-size: 12px; text-transform: uppercase; }
+    .tag-good { color: var(--ok); font-weight: 700; font-size: 12px; text-transform: uppercase; }
 
-    /* Projects */
+    /* Filters & Projects */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: rgba(255,255,255,0.04); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
+    }
+    .chip-btn.active { background: rgba(56, 189, 248, 0.18); color: #fff; border-color: rgba(56, 189, 248, 0.5); }
     .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .proj { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .proj h3 { margin: 0 0 6px; font-size: 17px; color: #fff; }
     .stack { font-size: 12px; color: var(--accent); margin-bottom: 10px; font-weight: 600; }
     .card ul { margin: 8px 0 0; padding-left: 18px; color: #cbd5e1; font-size: 14px; }
     .card li { margin-bottom: 6px; }
+    .link-btn {
+      align-self: flex-start; background: rgba(56,189,248,0.12); color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.3); padding: 7px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
 
-    /* Timeline */
+    /* Gallery */
+    .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .shot {
+      border-radius: 16px; overflow: hidden; border: 1px dashed rgba(148, 163, 184, 0.35);
+      background: rgba(2, 6, 23, 0.65); padding: 18px;
+    }
+    .shot b { display: block; color: #fff; margin-bottom: 6px; }
+    .shot p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Timeline, Skills, Education */
     .timeline { display: grid; gap: 14px; }
     .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
     .role-title { font-size: 17px; font-weight: 700; color: #fff; }
     .company { color: var(--accent); font-weight: 600; }
     .period { font-size: 13px; color: var(--muted); padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.05); }
+    .highlight-role { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 0 1px rgba(56,189,248,0.18); }
 
-    /* Education */
-    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .skills-grid, .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      padding: 6px 11px; border-radius: 999px; font-size: 12.5px; color: #dbeafe;
+      background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.25);
+    }
     .muted { color: var(--muted); font-size: 14px; }
 
-    @media (max-width: 860px) {
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: min(760px, 100%); max-height: 88vh; overflow: auto;
+      background: #0f172a; border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .modal h3 { margin: 0; color: #fff; font-size: 20px; }
+    .close-btn { background: rgba(255,255,255,0.08); color: #fff; border: 0; border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+    pre {
+      margin: 14px 0 0; padding: 16px; border-radius: 14px; overflow: auto;
+      background: #020617; border: 1px solid var(--border); color: #bae6fd; font-size: 12.5px;
+    }
+
+    @media (max-width: 880px) {
       .kpis { grid-template-columns: repeat(2, 1fr); }
-      .proj-grid, .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+      .proj-grid, .gal-grid, .ba-grid, .skills-grid, .edu-grid { grid-template-columns: 1fr; }
     }
     @media print {
-      .nav, .actions { display: none; }
+      .nav, .actions, .seg, .filters, .link-btn, .modal-bg { display: none !important; }
       body { background: #fff; color: #111; }
-      .card, .hero, .kpi { background: #fff; border-color: #ddd; box-shadow: none; color: #111; }
+      .card, .hero, .kpi, .shot { background: #fff; border-color: #ddd; color: #111; box-shadow: none; }
     }
   </style>
 </head>
@@ -132,7 +178,9 @@
     <nav class="nav">
       <div class="brand">YOGESH KUMAR</div>
       <div class="nav-links">
-        <a href="#projects">Projects</a>
+        <a href="#impact">Before/After</a>
+        <a href="#projects">Case Studies</a>
+        <a href="#gallery">Visuals</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
@@ -140,22 +188,31 @@
     </nav>
 
     <header class="hero">
-      <span class="badge">Open to Ops &amp; BI Automation Roles</span>
+      <div class="top-row">
+        <span class="badge">Open to Ops &amp; BI Automation Roles</span>
+        <div class="seg" role="group" aria-label="Role fit mode">
+          <button class="active" data-mode="all" onclick="setMode('all', this)">All</button>
+          <button data-mode="ops" onclick="setMode('ops', this)">Startup Ops</button>
+          <button data-mode="bi" onclick="setMode('bi', this)">BI &amp; MIS</button>
+        </div>
+      </div>
+
       <h1>Yogesh Kumar</h1>
-      <div class="role">Operations &amp; BI Automation Specialist • Google Apps Script, Sheets, Excel &amp; Power BI</div>
-      <p class="lead">
-        5+ years of experience turning high-volume MIS reporting, order workflows, and manual spreadsheets into
-        role-based internal tools, automated pipelines, and executive dashboards.
+      <div class="role" id="roleLine">Operations &amp; BI Automation Specialist • Google Apps Script, Sheets, Excel &amp; Power BI</div>
+      <p class="lead" id="leadLine">
+        5+ years turning high-volume MIS reporting, order workflows, and manual spreadsheets into role-based internal tools,
+        cached pipelines, and executive dashboards.
       </p>
       <div class="meta">
         <span>Nangloi West, Delhi – 110041</span>
-        <span>+91 8800838490</span>
         <a href="mailto:Yogec9@gmail.com">Yogec9@gmail.com</a>
         <span>Hindi &amp; English • 40 WPM</span>
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="mailto:Yogec9@gmail.com">Hire / Connect</a>
+        <button class="btn btn-ghost" onclick="copyEmail()">Copy Email</button>
         <button class="btn btn-ghost" onclick="window.print()">Save / Print CV (PDF)</button>
+        <span class="toast" id="toast"></span>
       </div>
     </header>
 
@@ -166,131 +223,275 @@
       <div class="kpi"><b>Daily–YTD</b><span>Automated KPI Reporting</span></div>
     </div>
 
+    <section id="impact">
+      <div class="sec-head"><h2 class="sec-title">Before vs. After Ops Automation</h2></div>
+      <div class="ba-grid">
+        <div class="card ba-bad">
+          <div class="tag-bad">Before (Manual Routine)</div>
+          <ul>
+            <li>Copy-paste MIS sheets across daily/MTD/YTD cycles.</li>
+            <li>Duplicate entries, missing branches, and unclear approval TAT.</li>
+            <li>Slow exports and no audit trail on edits.</li>
+          </ul>
+        </div>
+        <div class="card ba-good">
+          <div class="tag-good">After (Automated System)</div>
+          <ul>
+            <li>Role-based Apps Script tools with duplicate guards &amp; form resets.</li>
+            <li>Cache-backed lookups, working-day rules &amp; email alerts.</li>
+            <li>Chunked CSV exports and hidden audit logging.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="projects">
-      <h2 class="sec-title">Key Projects</h2>
-      <div class="proj-grid">
-        <article class="card proj">
-          <h3>DWR Management System</h3>
-          <div class="stack">Google Sheets • Apps Script • Web App</div>
-          <ul>
-            <li>Role-based Employee, Manager &amp; Admin workflows.</li>
-            <li>Duplicate guards, leave/holiday &amp; previous-working-day logic.</li>
-            <li>Date-wise summaries, automated emails &amp; CSV export.</li>
-          </ul>
+      <div class="sec-head">
+        <h2 class="sec-title">Case Studies &amp; Architecture</h2>
+        <div class="filters">
+          <button class="chip-btn active" data-filter="all" onclick="filterProj('all', this)">All</button>
+          <button class="chip-btn" data-filter="apps-script" onclick="filterProj('apps-script', this)">Apps Script</button>
+          <button class="chip-btn" data-filter="bi" onclick="filterProj('bi', this)">BI &amp; Dashboards</button>
+          <button class="chip-btn" data-filter="ops" onclick="filterProj('ops', this)">Ops &amp; Orders</button>
+        </div>
+      </div>
+
+      <div class="proj-grid" id="projGrid">
+        <article class="card proj" data-cat="apps-script ops">
+          <div>
+            <h3>DWR Management System</h3>
+            <div class="stack">Google Sheets • Apps Script • Web App</div>
+            <ul>
+              <li>Employee, Manager &amp; Admin flows with branch preservation.</li>
+              <li>Holiday/working-day rules, email alerts &amp; CSV exports.</li>
+            </ul>
+          </div>
+          <button class="link-btn" onclick="openCase('dwr')">View Architecture &amp; Snippet</button>
         </article>
-        <article class="card proj">
-          <h3>AI Calling Dashboard</h3>
-          <div class="stack">Google Sheets • Apps Script • Automation</div>
-          <ul>
-            <li>Structured calling-data capture and automated processing.</li>
-            <li>Performance views converting raw logs into management KPIs.</li>
-            <li>Reduced manual data handling across review cycles.</li>
-          </ul>
+
+        <article class="card proj" data-cat="apps-script bi">
+          <div>
+            <h3>TESA Connect Call Automation</h3>
+            <div class="stack">Apps Script • CacheService • Audit Logs</div>
+            <ul>
+              <li>150k+ row workflow with duplicate guards &amp; repeat-caller context.</li>
+              <li>Hidden audit trails and chunked CSV downloads.</li>
+            </ul>
+          </div>
+          <button class="link-btn" onclick="openCase('call')">View Architecture &amp; Snippet</button>
         </article>
-        <article class="card proj">
-          <h3>TESA Connect Call Automation</h3>
-          <div class="stack">Apps Script • Caching • Audit Logs</div>
-          <ul>
-            <li>Daily call records, employee activity &amp; registration tracking.</li>
-            <li>Caching, duplicate-save protection &amp; chunked exports.</li>
-            <li>Timely stakeholder delivery with hidden audit trails.</li>
-          </ul>
+
+        <article class="card proj" data-cat="bi ops">
+          <div>
+            <h3>AI Calling &amp; MIS Dashboards</h3>
+            <div class="stack">Power BI • DAX • Looker Studio</div>
+            <ul>
+              <li>Daily/MTD/YTD KPI tracking, approval TAT &amp; stock/freight views.</li>
+              <li>Reconciled order-to-dispatch and quotation sheets.</li>
+            </ul>
+          </div>
+          <button class="link-btn" onclick="openCase('bi')">View Architecture &amp; Snippet</button>
         </article>
       </div>
     </section>
 
+    <section id="gallery">
+      <div class="sec-head"><h2 class="sec-title">Visual Proof Slots (Sanitized)</h2></div>
+      <div class="gal-grid">
+        <div class="shot">
+          <b>01. Sidebar / Call Tracker UI</b>
+          <p>Add masked screenshot at <code>assets/call-tracker.png</code> (hide phone numbers, IDs &amp; emails).</p>
+        </div>
+        <div class="shot">
+          <b>02. DWR Role Console</b>
+          <p>Add masked screenshot at <code>assets/dwr-console.png</code> showing Employee/Manager/Admin states.</p>
+        </div>
+        <div class="shot">
+          <b>03. Power BI / Looker KPI View</b>
+          <p>Add masked screenshot at <code>assets/kpi-dashboard.png</code> showing TAT &amp; target vs. actuals.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="experience">
-      <h2 class="sec-title">Experience</h2>
+      <div class="sec-head"><h2 class="sec-title">Experience</h2></div>
       <div class="timeline">
-        <article class="card">
+        <article class="card" data-tag="bi ops">
           <div class="role-head">
             <div><span class="role-title">MIS Executive</span> — <span class="company">Action Tesa, Delhi</span></div>
             <span class="period">July 2026 – Present</span>
           </div>
           <ul>
-            <li>Daily, weekly &amp; monthly MIS covering TESA Connect, registrations, login compliance, approval TAT, digital coupons, architect leads, DWR &amp; productivity.</li>
-            <li>TESA Champ Daily/MTD/YTD tracking, target vs. achievement analysis, and branch approval TAT monitoring.</li>
-            <li>Built &amp; maintained DWR Web App, AI Calling Dashboard, and TESA Connect automation workflows.</li>
+            <li>Automated daily/weekly/monthly MIS covering TESA Connect, registrations, login compliance, approval TAT, digital coupons, and DWR.</li>
+            <li>Built &amp; maintained DWR Web App, AI Calling Dashboard, and sheet-embedded call-tracking workflows.</li>
           </ul>
         </article>
 
-        <article class="card">
+        <article class="card" data-tag="ops">
           <div class="role-head">
             <div><span class="role-title">MIS cum Order Management Executive</span> — <span class="company">Bajrang Auto Parts Pvt. Ltd., Delhi</span></div>
             <span class="period">Feb 2025 – June 2026</span>
           </div>
           <ul>
-            <li>Prepared international quotations in Google Sheets and managed end-to-end order-to-dispatch lifecycles.</li>
-            <li>Maintained CRM follow-ups, supplier backorder updates, PO-to-invoice checks, and spare-parts supersession records.</li>
+            <li>Prepared international quotations in Google Sheets and managed order-to-dispatch lifecycles, CRM follow-ups, and PO-to-invoice checks.</li>
           </ul>
         </article>
 
-        <article class="card">
+        <article class="card" data-tag="bi">
           <div class="role-head">
             <div><span class="role-title">MIS Executive &amp; Coordinator</span> — <span class="company">Citybond, Delhi</span></div>
             <span class="period">Aug 2023 – Feb 2025</span>
           </div>
           <ul>
-            <li>Automated Google Sheets/Forms collection and built Looker Studio dashboards.</li>
-            <li>Delivered production, stock &amp; inventory, freight, and consumption reports with reconciliation.</li>
+            <li>Automated Google Sheets/Forms pipelines, Looker Studio dashboards, and stock/freight/consumption reports.</li>
           </ul>
         </article>
 
-        <article class="card">
+        <article class="card" data-tag="ops">
           <div class="role-head">
             <div><span class="role-title">Billing Executive</span> — <span class="company">Yesh Ornaments, Delhi</span></div>
             <span class="period">Mar 2019 – Mar 2021</span>
           </div>
           <ul>
-            <li>Managed daily billing operations, barcode scanning, transaction accuracy, and Excel reporting.</li>
+            <li>Handled daily billing, barcode scanning, transaction accuracy, and Excel reporting.</li>
           </ul>
         </article>
       </div>
     </section>
 
     <section id="skills">
-      <h2 class="sec-title">Core Technical Stack</h2>
+      <div class="sec-head"><h2 class="sec-title">Core Technical Stack</h2></div>
       <div class="skills-grid">
         <div class="card">
           <strong>Business Intelligence &amp; Excel</strong>
           <div class="chips">
             <span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span>
             <span class="chip">Advanced Excel</span><span class="chip">VBA / Macros</span><span class="chip">Pivot Tables</span>
-            <span class="chip">Data Cleaning</span><span class="chip">Reconciliation</span>
           </div>
         </div>
         <div class="card">
           <strong>Google Workspace &amp; Automation</strong>
           <div class="chips">
             <span class="chip">Google Apps Script</span><span class="chip">Google Sheets</span>
-            <span class="chip">Google Forms</span><span class="chip">Looker Studio</span>
-            <span class="chip">KPI Dashboards</span><span class="chip">Workflow Automation</span>
+            <span class="chip">Google Forms</span><span class="chip">Looker Studio</span><span class="chip">Audit Logging</span>
           </div>
         </div>
       </div>
     </section>
 
     <section id="education">
-      <h2 class="sec-title">Education</h2>
+      <div class="sec-head"><h2 class="sec-title">Education</h2></div>
       <div class="edu-grid">
-        <div class="card">
-          <strong>M.A. – Political Science</strong>
-          <div class="muted">IGNOU • 2017 – 2019</div>
-        </div>
-        <div class="card">
-          <strong>B.A. – Political Science</strong>
-          <div class="muted">Motilal Nehru College, University of Delhi • 2014 – 2017</div>
-        </div>
-        <div class="card">
-          <strong>12th – Arts</strong>
-          <div class="muted">Government School, Delhi • 2012 – 2014</div>
-        </div>
-        <div class="card">
-          <strong>10th – Arts</strong>
-          <div class="muted">Government School, Delhi • 2010 – 2012</div>
-        </div>
+        <div class="card"><strong>M.A. – Political Science</strong><div class="muted">IGNOU • 2017 – 2019</div></div>
+        <div class="card"><strong>B.A. – Political Science</strong><div class="muted">Motilal Nehru College, DU • 2014 – 2017</div></div>
+        <div class="card"><strong>12th – Arts</strong><div class="muted">Government School, Delhi • 2012 – 2014</div></div>
+        <div class="card"><strong>10th – Arts</strong><div class="muted">Government School, Delhi • 2010 – 2012</div></div>
       </div>
     </section>
   </div>
+
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeCase()">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="mTitle">Case Study</h3>
+        <button class="close-btn" onclick="closeCase()">Close</button>
+      </div>
+      <p class="muted" id="mSummary"></p>
+      <pre id="mCode"></pre>
+    </div>
+  </div>
+
+  <script>
+    const CASES = {
+      dwr: {
+        title: "DWR Management System — Sanitized Pattern",
+        summary: "Problem: Manual branch-level reporting caused missed working days and overwrites. Solution: LockService + normalized role checks + preserved manager branches.",
+        code: `function saveDwrEntry(payload) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const key = [payload.userId, payload.date, payload.branch].join("|");
+    if (isDuplicateKey(key)) return { ok: false, reason: "DUPLICATE_GUARD" };
+    appendAuditLog("DWR_SAVE", { actor: payload.role, key });
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}`
+      },
+      call: {
+        title: "Call Tracker Cache & Chunked Export — Sanitized Pattern",
+        summary: "Problem: High-volume lookups slowed down UI and exports timed out. Solution: CacheService read-through + chunked CSV builder.",
+        code: `function getCallerContext(maskedHash) {
+  const cache = CacheService.getScriptCache();
+  const cached = cache.get("ctx_" + maskedHash);
+  if (cached) return JSON.parse(cached);
+  const summary = { repeatCount: 0, lastStatus: "NEW" }; // masked lookup
+  cache.put("ctx_" + maskedHash, JSON.stringify(summary), 300);
+  return summary;
+}`
+      },
+      bi: {
+        title: "KPI & Approval TAT Layer — Sanitized Pattern",
+        summary: "Problem: Stakeholders needed consistent MTD/YTD completion and SLA turnaround. Solution: Standardized date tables and clean status ratios.",
+        code: `Approval TAT Rate =
+DIVIDE(
+  COUNTROWS(FILTER(FactApprovals, FactApprovals[TurnaroundHours] <= 24)),
+  COUNTROWS(FactApprovals),
+  0
+)`
+      }
+    };
+
+    function copyEmail() {
+      navigator.clipboard?.writeText("Yogec9@gmail.com");
+      const t = document.getElementById("toast");
+      t.textContent = "Copied Yogec9@gmail.com";
+      setTimeout(() => t.textContent = "", 2500);
+    }
+
+    function filterProj(cat, btn) {
+      document.querySelectorAll(".filters .chip-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("#projGrid .proj").forEach(card => {
+        const cats = card.dataset.cat.split(" ");
+        card.style.display = (cat === "all" || cats.includes(cat)) ? "" : "none";
+      });
+    }
+
+    function setMode(mode, btn) {
+      document.querySelectorAll(".seg button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const role = document.getElementById("roleLine");
+      const lead = document.getElementById("leadLine");
+      if (mode === "ops") {
+        role.textContent = "Operations & Internal Tooling Lead • Workflow Automation, Order Ops & Auditability";
+        lead.textContent = "Focused on eliminating manual handoffs, enforcing duplicate guards, preserving branch state, and shipping fast internal tools.";
+      } else if (mode === "bi") {
+        role.textContent = "BI & MIS Automation Specialist • Power BI, DAX, Looker Studio & Sheets Pipelines";
+        lead.textContent = "Focused on daily/MTD/YTD KPI accuracy, approval TAT tracking, reconciled reporting, and executive visibility.";
+      } else {
+        role.textContent = "Operations & BI Automation Specialist • Google Apps Script, Sheets, Excel & Power BI";
+        lead.textContent = "5+ years turning high-volume MIS reporting, order workflows, and manual spreadsheets into role-based internal tools, cached pipelines, and executive dashboards.";
+      }
+      document.querySelectorAll(".timeline .card").forEach(card => {
+        const tags = (card.dataset.tag || "").split(" ");
+        card.classList.toggle("highlight-role", mode !== "all" && tags.includes(mode));
+      });
+    }
+
+    function openCase(id) {
+      const c = CASES[id];
+      if (!c) return;
+      document.getElementById("mTitle").textContent = c.title;
+      document.getElementById("mSummary").textContent = c.summary;
+      document.getElementById("mCode").textContent = c.code;
+      document.getElementById("modalBg").classList.add("open");
+    }
+
+    function closeCase() {
+      document.getElementById("modalBg").classList.remove("open");
+    }
+  </script>
 </body>
 </html>
